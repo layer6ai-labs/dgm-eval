@@ -105,7 +105,7 @@ class VisionTransformerEncoder(Encoder):
         if self.clean_resize:
             image = pil_resize(image, (224, 224))
         else:
-            image = TF.resize(image, 224, interpolation=InterpolationMode.BICUBIC).convert('RGB')
+            image = TF.resize(image, (224, 224), interpolation=InterpolationMode.BICUBIC).convert('RGB')
             image = TF.to_tensor(image)
         # image  = TF.center_crop(image, size) TODO: Add crop center if it makes sense
         return TF.Normalize(imagenet_mean, imagenet_std)(image)
